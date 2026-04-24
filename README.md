@@ -46,12 +46,12 @@ Body copy goes here.
 
 ## Images
 
-Drop originals into `public/images/`. The hero page expects:
+The repo ships with themed SVG placeholders so the build is never broken:
 
-- `/public/images/hero.jpg` — full-bleed hero (landscape, ~2400px wide)
-- `/public/images/interior.jpg` — saloon shot for the "Aboard" teaser (portrait, ~1600px tall)
-- `/public/images/og.jpg` — social share card (1200×630)
-- `/public/images/posts/*` — post covers
+- `/public/images/hero.svg` — full-bleed hero (replace with a ~2400px-wide JPG and swap the `src` in `src/pages/index.astro`)
+- `/public/images/interior.svg` — saloon shot for the "Aboard" teaser
+- `/public/images/og.svg` — social share card (swap for a 1200×630 JPG when you have one, and update the default in `src/layouts/Base.astro`)
+- `/public/images/posts/*` — post covers, referenced from each MDX frontmatter
 
 Astro will serve them directly. For production, move them to the `src/assets/` folder and use the `<Image>` component from `astro:assets` for automatic optimization.
 
@@ -82,10 +82,12 @@ src/
 │   └── Base.astro  Shell with meta tags and fonts
 ├── pages/
 │   ├── index.astro       Home
-│   ├── journal/          Blog
-│   ├── about.astro       (todo — see LOCAL_TASKS)
-│   ├── specs.astro       (todo)
-│   └── gallery.astro     (todo)
+│   ├── journal/          Listing + dynamic [...slug] post pages
+│   ├── about.astro       About
+│   ├── specs.astro       Specifications
+│   ├── gallery.astro     Gallery of post covers
+│   ├── 404.astro         Not-found page
+│   └── rss.xml.js        RSS feed (pre-rendered)
 ├── styles/
 │   └── global.css
 tina/

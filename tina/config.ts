@@ -96,32 +96,6 @@ export default defineConfig({
           },
         ],
       },
-      {
-        name: 'page',
-        label: 'Pages',
-        path: 'src/content/pages',
-        format: 'mdx',
-        fields: [
-          {
-            type: 'string',
-            name: 'title',
-            label: 'Title',
-            isTitle: true,
-            required: true,
-          },
-          {
-            type: 'string',
-            name: 'description',
-            label: 'Description',
-          },
-          {
-            type: 'rich-text',
-            name: 'body',
-            label: 'Body',
-            isBody: true,
-          },
-        ],
-      },
     ],
   },
 });

@@ -12,11 +12,12 @@ interface Props {
 const {
   title = 'Sealth',
   description = 'The journal of sailing yacht Sealth. Cornwall, and wherever the wind takes us.',
-  ogImage = '/images/og.jpg',
+  ogImage,
 } = Astro.props;
 
 const fullTitle = title === 'Sealth' ? title : `${title} — Sealth`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(ogImage ?? '/images/og.svg', Astro.site);
 ---
 
 <!doctype html>
@@ -35,19 +36,34 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta property="og:image" content={ogImageURL} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <meta name="theme-color" content="#F7F4EE" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+    />
+
+    <link rel="alternate" type="application/rss+xml" title="Sealth — Journal" href="/rss.xml" />
   </head>
 
   <body class="min-h-screen flex flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:rounded"
+    >
+      Skip to content
+    </a>
     <Nav />
-    <main class="flex-1 relative z-10">
+    <main id="main" class="flex-1 relative z-10">
       <slot />
     </main>
     <Footer />

@@ -3,18 +3,26 @@ import Base from '../../layouts/Base.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('journal', ({ data }) => !data.draft);
-  return posts.map((post) => ({
+  const posts = (await getCollection('journal', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+  return posts.map((post, index) => ({
     params: { slug: post.slug },
-    props: { post },
+    props: {
+      post,
+      newer: posts[index - 1] ?? null,
+      older: posts[index + 1] ?? null,
+    },
   }));
 }
 
 interface Props {
   post: CollectionEntry<'journal'>;
+  newer: CollectionEntry<'journal'> | null;
+  older: CollectionEntry<'journal'> | null;
 }
 
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
 const { Content } = await post.render();
 
 const dateLong = post.data.date.toLocaleDateString('en-GB', {
@@ -77,9 +85,34 @@ const dateLong = post.data.date.toLocaleDateString('en-GB', {
       </div>
 
       <!-- End rule -->
-      <div class="mt-20 pt-8 border-t border-rule flex items-center justify-between">
-        <p class="dateline">End of entry</p>
-        <a href="/journal" class="text-sm link-underline">Next passage →</a>
+      <div class="mt-20 pt-8 border-t border-rule grid grid-cols-1 sm:grid-cols-2 gap-8">
+        {older ? (
+          <a href={`/journal/${older.slug}`} class="group block">
+            <p class="dateline mb-2">Older passage</p>
+            <p class="font-display text-xl tracking-tight leading-snug text-balance link-underline inline">
+              ← {older.data.title}
+            </p>
+          </a>
+        ) : (
+          <div>
+            <p class="dateline mb-2">End of log</p>
+            <p class="font-display text-xl tracking-tight text-muted">No earlier entries.</p>
+          </div>
+        )}
+
+        {newer ? (
+          <a href={`/journal/${newer.slug}`} class="group block sm:text-right">
+            <p class="dateline mb-2">Next passage</p>
+            <p class="font-display text-xl tracking-tight leading-snug text-balance link-underline inline">
+              {newer.data.title} →
+            </p>
+          </a>
+        ) : (
+          <div class="sm:text-right">
+            <p class="dateline mb-2">Current</p>
+            <p class="font-display text-xl tracking-tight text-muted">You're caught up.</p>
+          </div>
+        )}
       </div>
     </div>
   </article>

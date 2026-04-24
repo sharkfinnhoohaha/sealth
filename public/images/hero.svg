@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1029" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#CAC4B6"/>
+      <stop offset="0.55" stop-color="#B4AD9E"/>
+      <stop offset="1" stop-color="#A09A8C"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5C6671"/>
+      <stop offset="1" stop-color="#2E3842"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/>
+      <feColorMatrix values="0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0 0.1  0 0 0 0.06 0"/>
+    </filter>
+  </defs>
+  <rect width="2400" height="700" fill="url(#sky)"/>
+  <rect y="700" width="2400" height="329" fill="url(#sea)"/>
+  <g opacity="0.32">
+    <path d="M0 695 Q 600 680 1200 695 T 2400 695 L 2400 710 L 0 710 Z" fill="#8C6A3B"/>
+  </g>
+  <g stroke="#EFEAE0" stroke-opacity="0.25" stroke-width="1">
+    <path d="M0 760 Q 400 755 800 760 T 1600 760 T 2400 760" fill="none"/>
+    <path d="M0 820 Q 400 815 800 820 T 1600 820 T 2400 820" fill="none"/>
+    <path d="M0 890 Q 400 885 800 890 T 1600 890 T 2400 890" fill="none"/>
+  </g>
+  <g transform="translate(1240 560)">
+    <path d="M0 0 L 2 -260 L 4 0 Z" fill="#1A1F26"/>
+    <path d="M-80 -10 L 80 -10 L 92 18 L -92 18 Z" fill="#F7F4EE" fill-opacity="0.92"/>
+    <path d="M4 -250 L 48 -40 L 4 -40 Z" fill="#EFEAE0" stroke="#141920" stroke-width="1"/>
+    <path d="M4 -220 L -50 -40 L 4 -40 Z" fill="#F7F4EE" stroke="#141920" stroke-width="1"/>
+  </g>
+  <rect width="2400" height="1029" fill="transparent" filter="url(#grain)" opacity="0.5"/>
+</svg>
