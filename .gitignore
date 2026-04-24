@@ -1,0 +1,28 @@
+# Build
+dist/
+.output/
+.vercel/
+
+# Dependencies
+node_modules/
+
+# Astro
+.astro/
+
+# TinaCMS
+tina/__generated__/
+admin/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

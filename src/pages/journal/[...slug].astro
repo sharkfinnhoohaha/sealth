@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('journal', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'journal'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const dateLong = post.data.date.toLocaleDateString('en-GB', {
+  day: '2-digit',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.excerpt ?? 'A sailing journal entry from Sealth.'}
+  ogImage={post.data.cover}
+>
+  <article class="relative">
+    <!-- Masthead -->
+    <header class="max-w-wide mx-auto px-6 md:px-10 pt-8 md:pt-16 pb-12 md:pb-20">
+      <a href="/journal" class="dateline inline-flex items-center gap-2 mb-10 hover:text-ink transition-colors">
+        <span aria-hidden="true">←</span> All passages
+      </a>
+
+      <div class="flex flex-wrap items-center gap-3 dateline mb-8">
+        <time datetime={post.data.date.toISOString()}>{dateLong}</time>
+        {post.data.location && <><span class="text-rule">—</span><span>{post.data.location}</span></>}
+        {post.data.tags.length > 0 && (
+          <>
+            <span class="text-rule">—</span>
+            <span>{post.data.tags.join(' · ')}</span>
+          </>
+        )}
+      </div>
+
+      <h1 class="font-display text-display-lg font-light leading-[1.02] tracking-tight text-balance max-w-5xl">
+        {post.data.title}
+      </h1>
+
+      {post.data.excerpt && (
+        <p class="mt-8 text-xl md:text-2xl leading-relaxed text-muted max-w-prose font-light italic">
+          {post.data.excerpt}
+        </p>
+      )}
+    </header>
+
+    <!-- Cover image -->
+    {post.data.cover && (
+      <div class="w-full aspect-[16/9] md:aspect-[21/9] bg-paperDeep overflow-hidden mb-16 md:mb-24">
+        <img
+          src={post.data.cover}
+          alt={post.data.coverAlt ?? ''}
+          class="w-full h-full object-cover"
+          loading="eager"
+        />
+      </div>
+    )}
+
+    <!-- Body -->
+    <div class="max-w-prose mx-auto px-6 md:px-10 pb-24">
+      <div class="prose prose-lg">
+        <Content />
+      </div>
+
+      <!-- End rule -->
+      <div class="mt-20 pt-8 border-t border-rule flex items-center justify-between">
+        <p class="dateline">End of entry</p>
+        <a href="/journal" class="text-sm link-underline">Next passage →</a>
+      </div>
+    </div>
+  </article>
+</Base>

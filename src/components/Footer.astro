@@ -1,0 +1,37 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="relative z-10 mt-32 border-t border-rule px-6 md:px-10 py-12">
+  <div class="max-w-wide mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+    <div>
+      <p class="font-display text-3xl tracking-tight mb-2">Sealth</p>
+      <p class="text-sm text-muted max-w-xs leading-relaxed">
+        A sailing journal. Moored in Falmouth, sailing when the weather agrees.
+      </p>
+    </div>
+
+    <div class="space-y-2">
+      <p class="dateline mb-3">Wander</p>
+      <ul class="space-y-1.5 text-sm">
+        <li><a href="/journal" class="link-underline">Journal</a></li>
+        <li><a href="/specs" class="link-underline">Specs</a></li>
+        <li><a href="/gallery" class="link-underline">Gallery</a></li>
+        <li><a href="/about" class="link-underline">About</a></li>
+      </ul>
+    </div>
+
+    <div class="space-y-2">
+      <p class="dateline mb-3">Elsewhere</p>
+      <ul class="space-y-1.5 text-sm">
+        <li><a href="/rss.xml" class="link-underline">RSS</a></li>
+        <li><a href="mailto:hello@sealth.example" class="link-underline">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="max-w-wide mx-auto mt-16 pt-6 border-t border-rule flex flex-col md:flex-row justify-between gap-3 text-xs text-muted">
+    <p>© {year} Sealth. All passages recorded in good faith.</p>
+    <p>50°09′N 005°04′W</p>
+  </div>
+</footer>
