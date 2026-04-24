@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B08A5B"/>
+      <stop offset="1" stop-color="#6E4E2A"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4ECDC"/>
+      <stop offset="1" stop-color="#D8CAA8"/>
+    </linearGradient>
+    <filter id="g">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2"/>
+      <feColorMatrix values="0 0 0 0 0.1  0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0.08 0"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="1500" fill="#241A10"/>
+  <g>
+    <path d="M0 0 L 1200 0 L 1200 800 L 0 1050 Z" fill="url(#wood)"/>
+    <path d="M0 1050 L 1200 800 L 1200 1500 L 0 1500 Z" fill="#3A2A18"/>
+  </g>
+  <g>
+    <ellipse cx="340" cy="440" rx="220" ry="160" fill="url(#light)" opacity="0.85"/>
+    <ellipse cx="760" cy="520" rx="180" ry="130" fill="url(#light)" opacity="0.6"/>
+  </g>
+  <g opacity="0.25" stroke="#F7F4EE" stroke-width="1">
+    <line x1="0" y1="100" x2="1200" y2="60"/>
+    <line x1="0" y1="250" x2="1200" y2="220"/>
+    <line x1="0" y1="420" x2="1200" y2="400"/>
+    <line x1="0" y1="620" x2="1200" y2="610"/>
+    <line x1="0" y1="860" x2="1200" y2="840"/>
+  </g>
+  <g transform="translate(880 780)">
+    <rect x="-140" y="-200" width="260" height="220" rx="10" fill="#EFEAE0" opacity="0.88"/>
+    <rect x="-120" y="-180" width="220" height="180" fill="#A09A8C" opacity="0.9"/>
+    <line x1="-10" y1="-200" x2="-10" y2="-20" stroke="#EFEAE0" stroke-width="4"/>
+  </g>
+  <rect width="1200" height="1500" filter="url(#g)" opacity="0.6"/>
+</svg>

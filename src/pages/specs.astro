@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+
+const dimensions = [
+  { label: 'Length overall', value: '11.58 m' },
+  { label: 'Length waterline', value: '9.45 m' },
+  { label: 'Beam', value: '3.66 m' },
+  { label: 'Draught', value: '1.85 m' },
+  { label: 'Displacement', value: '7,200 kg' },
+  { label: 'Ballast', value: '2,900 kg · lead' },
+];
+
+const rig = [
+  { label: 'Rig', value: 'Sloop, masthead' },
+  { label: 'Mainsail', value: '32.5 m² · fully battened' },
+  { label: 'Genoa', value: '38 m² · furling' },
+  { label: 'Storm jib', value: '8 m²' },
+  { label: 'Mast height', value: '15.2 m above waterline' },
+];
+
+const systems = [
+  { label: 'Engine', value: 'Yanmar 3YM30 · 29 hp' },
+  { label: 'Fuel', value: '120 L diesel' },
+  { label: 'Water', value: '280 L · two tanks' },
+  { label: 'Holding tank', value: '60 L' },
+  { label: 'Batteries', value: '400 Ah lithium · house' },
+  { label: 'Solar', value: '340 W · coachroof' },
+];
+
+const groups = [
+  { title: 'Dimensions', rows: dimensions },
+  { title: 'Rig & sails', rows: rig },
+  { title: 'Systems', rows: systems },
+];
+---
+
+<Base
+  title="Specs"
+  description="Specifications for Sealth — dimensions, rig, systems, and a few notes about living aboard."
+>
+  <section class="max-w-wide mx-auto px-6 md:px-10 pt-8 md:pt-12 pb-16 md:pb-24">
+    <p class="dateline reveal reveal-1 mb-8">Specification</p>
+    <h1 class="font-display text-display-lg font-light leading-[1.02] tracking-tight text-balance max-w-4xl reveal reveal-2">
+      The numbers, the rig, and the small things below decks.
+    </h1>
+    <p class="mt-8 max-w-prose text-lg text-muted leading-relaxed reveal reveal-3">
+      Sealth is a mid-size cruising sloop built for the English Channel and the western approaches. She's comfortable for two, easy for one, and steady when the wind gets honest.
+    </p>
+  </section>
+
+  <section class="max-w-wide mx-auto px-6 md:px-10 pb-20 md:pb-32">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
+      {groups.map((group) => (
+        <div>
+          <h2 class="dateline mb-6 pb-4 border-b border-rule">{group.title}</h2>
+          <dl class="space-y-4">
+            {group.rows.map(({ label, value }) => (
+              <div class="flex items-baseline justify-between gap-4 border-b border-rule/60 pb-3">
+                <dt class="text-sm text-muted">{label}</dt>
+                <dd class="font-display text-lg tracking-tight text-right">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="max-w-prose mx-auto px-6 md:px-10 pb-24 md:pb-32">
+    <h2 class="dateline mb-4">A note on condition</h2>
+    <p class="font-display text-2xl md:text-3xl leading-snug tracking-tight mb-6 text-balance">
+      She was rebuilt from the chainplates up in the winter of 2021. New standing rigging, new electronics, new cushions. The hull is original and as sound as the day she came out of the mould.
+    </p>
+    <p class="text-muted leading-relaxed">
+      Most of the work is documented in the <a href="/journal" class="link-underline">journal</a>. The rest is the usual: varnish in the spring, antifouling in the autumn, and the ceaseless polite war against salt.
+    </p>
+  </section>
+</Base>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F4EE"/>
+      <stop offset="1" stop-color="#EFEAE0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g fill="#141920">
+    <text x="80" y="200" font-family="Georgia, serif" font-size="140" font-style="italic" font-weight="300">Sealth</text>
+    <text x="82" y="260" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="4" fill="#6E6863">A SAILING JOURNAL · FALMOUTH</text>
+    <text x="80" y="420" font-family="Georgia, serif" font-size="44" font-weight="400">A record of passages, weather,</text>
+    <text x="80" y="470" font-family="Georgia, serif" font-size="44" font-weight="400">and the work of keeping her ready.</text>
+  </g>
+  <line x1="80" y1="540" x2="320" y2="540" stroke="#8C6A3B" stroke-width="2"/>
+  <text x="80" y="575" font-family="Helvetica, Arial, sans-serif" font-size="16" letter-spacing="3" fill="#6E6863">50°09′N 005°04′W</text>
+</svg>

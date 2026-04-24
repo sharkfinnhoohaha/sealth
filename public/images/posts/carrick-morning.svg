@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8DFC9"/>
+      <stop offset="0.5" stop-color="#CFC4A8"/>
+      <stop offset="1" stop-color="#A99F84"/>
+    </linearGradient>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6F7C82"/>
+      <stop offset="1" stop-color="#3A474F"/>
+    </linearGradient>
+    <filter id="g">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/>
+      <feColorMatrix values="0 0 0 0 0.1  0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0.08 0"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#s)"/>
+  <rect y="900" width="1200" height="600" fill="url(#w)"/>
+  <g opacity="0.22" stroke="#F7F4EE" stroke-width="1">
+    <path d="M0 960 Q 300 955 600 960 T 1200 960" fill="none"/>
+    <path d="M0 1040 Q 300 1035 600 1040 T 1200 1040" fill="none"/>
+    <path d="M0 1140 Q 300 1135 600 1140 T 1200 1140" fill="none"/>
+    <path d="M0 1260 Q 300 1255 600 1260 T 1200 1260" fill="none"/>
+  </g>
+  <g opacity="0.4">
+    <path d="M0 890 Q 600 880 1200 890 L 1200 905 L 0 905 Z" fill="#8C6A3B"/>
+  </g>
+  <g transform="translate(360 760)">
+    <path d="M0 0 L 2 -220 L 4 0 Z" fill="#1A1F26"/>
+    <path d="M-70 -8 L 70 -8 L 82 16 L -82 16 Z" fill="#F7F4EE" fill-opacity="0.92"/>
+    <path d="M4 -210 L 42 -30 L 4 -30 Z" fill="#EFEAE0" stroke="#141920" stroke-width="1"/>
+    <path d="M4 -180 L -40 -30 L 4 -30 Z" fill="#F7F4EE" stroke="#141920" stroke-width="1"/>
+  </g>
+  <rect width="1200" height="1500" filter="url(#g)" opacity="0.5"/>
+</svg>

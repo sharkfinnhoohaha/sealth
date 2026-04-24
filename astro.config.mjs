@@ -14,11 +14,10 @@ export default defineConfig({
   integrations: [
     mdx(),
     tailwind({ applyBaseStyles: false }),
-    sitemap(),
+    sitemap({
+      filter: (page) => !page.includes('/admin'),
+    }),
   ],
-  image: {
-    domains: ['sealth.vercel.app'],
-  },
   vite: {
     ssr: {
       external: ['node:fs', 'node:path', 'node:url'],

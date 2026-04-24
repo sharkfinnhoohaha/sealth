@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import JournalCard from '../../components/JournalCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('journal', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const byYear = posts.reduce<Record<string, typeof posts>>((acc, post) => {
+  const year = String(post.data.date.getUTCFullYear());
+  (acc[year] ||= []).push(post);
+  return acc;
+}, {});
+
+const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
+---
+
+<Base
+  title="Journal"
+  description="Every passage, ordered by date. A sailing journal from the yacht Sealth."
+>
+  <section class="max-w-wide mx-auto px-6 md:px-10 pt-8 md:pt-12 pb-16 md:pb-24">
+    <p class="dateline reveal reveal-1 mb-8">The Journal</p>
+    <h1 class="font-display text-display-lg font-light leading-[1.02] tracking-tight text-balance max-w-4xl reveal reveal-2">
+      A record of passages, weather, and the work of keeping her ready.
+    </h1>
+    <p class="mt-8 max-w-prose text-lg text-muted leading-relaxed reveal reveal-3">
+      Entries are posted as and when — sometimes weekly, sometimes not for a month when the weather is honest about it.
+    </p>
+  </section>
+
+  {posts.length === 0 && (
+    <section class="max-w-wide mx-auto px-6 md:px-10 py-24 border-t border-rule">
+      <p class="dateline mb-4">Nothing yet</p>
+      <p class="font-display text-3xl tracking-tight max-w-2xl">
+        The first entry hasn't been written yet. Check back soon, or subscribe to the <a href="/rss.xml" class="link-underline">feed</a>.
+      </p>
+    </section>
+  )}
+
+  {years.map((year) => (
+    <section class="max-w-wide mx-auto px-6 md:px-10 mt-16 md:mt-24">
+      <div class="flex items-baseline justify-between mb-10 pb-4 border-b border-rule">
+        <h2 class="font-display text-display-md tracking-tight">{year}</h2>
+        <span class="dateline">{byYear[year].length} {byYear[year].length === 1 ? 'entry' : 'entries'}</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
+        {byYear[year].map((post) => (
+          <JournalCard
+            href={`/journal/${post.slug}`}
+            title={post.data.title}
+            date={post.data.date}
+            cover={post.data.cover}
+            coverAlt={post.data.coverAlt}
+            excerpt={post.data.excerpt}
+            location={post.data.location}
+            size="sm"
+          />
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>
